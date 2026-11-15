@@ -436,7 +436,6 @@ p {
 .error-message {
   margin: var(--space-1) 0 0;
   font-size: 0.95rem;
-  font-weight: 700;
   color: #b42318;
 }
 
