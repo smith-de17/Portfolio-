@@ -83,7 +83,52 @@
     updateStatus(cards.length);
   }
 
-  /* ---------- 3. Contact form validation ---------- */
+  /* ---------- 3. GitHub profile (API fetch, optional bonus) ---------- */
+  var profileEl = document.getElementById('github-profile');
+  if (profileEl) {
+    fetch('https://api.github.com/users/smith-de17')
+      .then(function (response) {
+        if (!response.ok) {
+          throw new Error('GitHub request failed: ' + response.status);
+        }
+        return response.json();
+      })
+      .then(function (profile) {
+        profileEl.textContent = '';
+
+        var avatar = document.createElement('img');
+        avatar.src = profile.avatar_url;
+        avatar.alt = 'GitHub profile picture for ' + (profile.login || 'smith-de17');
+        avatar.className = 'github-avatar';
+        profileEl.appendChild(avatar);
+
+        var name = document.createElement('h3');
+        name.textContent = profile.name || profile.login || 'Destinie Smith';
+        profileEl.appendChild(name);
+
+        if (profile.bio) {
+          var bio = document.createElement('p');
+          bio.textContent = profile.bio;
+          profileEl.appendChild(bio);
+        }
+
+        var stats = document.createElement('p');
+        stats.className = 'github-stats';
+        stats.textContent = (profile.public_repos || 0) + ' public repositories · ' +
+          (profile.followers || 0) + ' followers';
+        profileEl.appendChild(stats);
+
+        var link = document.createElement('a');
+        link.href = profile.html_url || 'https://github.com/smith-de17';
+        link.textContent = 'View my GitHub profile';
+        profileEl.appendChild(link);
+      })
+      .catch(function () {
+        profileEl.textContent = 'Could not load the GitHub profile right now. Try again later.';
+      });
+  }
+
+  /* ---------- 4. Contact form validation ---------- */
   var form = document.getElementById('contact-form');
   if (!form) return;
 

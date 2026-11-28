@@ -546,3 +546,36 @@ p {
     display: flex;
   }
 }
+
+/* Milestone 4: GitHub profile card (API fetch) */
+
+.github-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.github-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+}
+
+.github-card h3 {
+  margin-bottom: 0;
+}
+
+.github-card p {
+  margin-bottom: 0;
+}
+
+.github-stats {
+  color: var(--color-muted);
+}
+
+.github-card a {
+  color: var(--color-primary);
+  font-weight: 700;
+  text-decoration: underline;
+}
