@@ -128,7 +128,38 @@
       });
   }
 
-  /* ---------- 4. Contact form validation ---------- */
+  /* ---------- 4. Quote of the day (API fetch) ---------- */
+  var quoteEl = document.getElementById('daily-quote');
+  if (quoteEl) {
+    fetch('https://dummyjson.com/quotes?limit=100')
+      .then(function (response) {
+        if (!response.ok) {
+          throw new Error('Quote request failed: ' + response.status);
+        }
+        return response.json();
+      })
+      .then(function (data) {
+        var quotes = data.quotes || [];
+        if (!quotes.length) {
+          throw new Error('No quotes returned');
+        }
+        var now = new Date();
+        var dayOfYear = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000);
+        var quote = quotes[dayOfYear % quotes.length];
+        quoteEl.textContent = '';
+        var text = document.createElement('p');
+        text.textContent = '“' + quote.quote + '”';
+        quoteEl.appendChild(text);
+        var author = document.createElement('cite');
+        author.textContent = '— ' + quote.author;
+        quoteEl.appendChild(author);
+      })
+      .catch(function () {
+        quoteEl.textContent = 'Could not load today’s quote. Try again later.';
+      });
+  }
+
+  /* ---------- 5. Contact form validation ---------- */
   var form = document.getElementById('contact-form');
   if (!form) return;
 

@@ -579,3 +579,20 @@ p {
   font-weight: 700;
   text-decoration: underline;
 }
+
+/* Milestone 4: Quote of the day card (API fetch) */
+
+.quote-card {
+  font-size: 1.125rem;
+}
+
+.quote-card p {
+  margin-bottom: 0;
+}
+
+.quote-card cite {
+  display: block;
+  margin-top: var(--space-2);
+  color: var(--color-muted);
+  font-style: normal;
+}
