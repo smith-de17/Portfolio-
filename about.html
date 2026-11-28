@@ -8,13 +8,15 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
   </head>
   <body id="about-page">
     <header class="site-header">
       <div class="container header-inner">
         <span class="brand">Destinie's Portfolio</span>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav-list" aria-label="Toggle navigation"><span aria-hidden="true">&#9776;</span></button>
         <nav class="main-nav" aria-label="Main navigation">
-          <ul class="nav-list">
+          <ul class="nav-list" id="main-nav-list">
             <li><a class="nav-link" href="index.html">Home</a></li>
             <li><a class="nav-link" href="projects.html">Projects</a></li>
             <li><a class="nav-link active" href="about.html">About</a></li>
@@ -143,75 +145,5 @@
       </div>
     </footer>
 
-    <script>
-      (function () {
-        var form = document.getElementById('contact-form');
-        var summary = document.getElementById('form-error-summary');
-        var errorList = document.getElementById('form-error-list');
-        var success = document.getElementById('form-success');
-
-        function setError(fieldId, errorId) {
-          var field = document.getElementById(fieldId);
-          var errorEl = document.getElementById(errorId);
-          field.setAttribute('aria-invalid', 'true');
-          errorEl.hidden = false;
-          return field;
-        }
-
-        function clearError(fieldId, errorId) {
-          var field = document.getElementById(fieldId);
-          var errorEl = document.getElementById(errorId);
-          field.removeAttribute('aria-invalid');
-          errorEl.hidden = true;
-        }
-
-        form.addEventListener('submit', function (event) {
-          event.preventDefault();
-          var errors = [];
-          var name = document.getElementById('contact-name').value.trim();
-          var email = document.getElementById('contact-email').value.trim();
-          var message = document.getElementById('contact-message').value.trim();
-
-          if (!name) {
-            errors.push({ field: setError('contact-name', 'contact-name-error'), message: 'Enter your name.' });
-          } else {
-            clearError('contact-name', 'contact-name-error');
-          }
-
-          if (!email || email.indexOf('@') === -1 || email.indexOf('.') === -1) {
-            errors.push({ field: setError('contact-email', 'contact-email-error'), message: 'Enter a valid email address.' });
-          } else {
-            clearError('contact-email', 'contact-email-error');
-          }
-
-          if (!message) {
-            errors.push({ field: setError('contact-message', 'contact-message-error'), message: 'Write a message.' });
-          } else {
-            clearError('contact-message', 'contact-message-error');
-          }
-
-          errorList.innerHTML = '';
-          if (errors.length > 0) {
-            errors.forEach(function (err) {
-              var li = document.createElement('li');
-              var link = document.createElement('a');
-              link.href = '#' + err.field.id;
-              link.textContent = err.message;
-              link.addEventListener('click', function () { err.field.focus(); });
-              li.appendChild(link);
-              errorList.appendChild(li);
-            });
-            summary.hidden = false;
-            summary.focus();
-            success.hidden = true;
-            return;
-          }
-
-          summary.hidden = true;
-          form.reset();
-          success.hidden = false;
-        });
-      })();
-    </script>
   </body>
 </html>

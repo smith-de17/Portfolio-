@@ -476,3 +476,73 @@ p {
 .contact-list a:focus-visible {
   color: var(--color-primary-dark);
 }
+
+/* Milestone 4: JavaScript Added — nav toggle and project filter */
+
+.nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 0.9rem;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--color-primary-dark);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.nav-toggle:focus-visible,
+.filter-button:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.filter-button {
+  padding: 0.6rem 1.2rem;
+  font: inherit;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.filter-button:hover {
+  background: var(--color-surface-soft);
+}
+
+.filter-button[aria-pressed="true"] {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+}
+
+.filter-status {
+  margin-bottom: var(--space-3);
+  color: var(--color-muted);
+}
+
+@media (max-width: 620px) {
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .main-nav .nav-list {
+    display: none;
+  }
+
+  .main-nav.nav-open .nav-list {
+    display: flex;
+  }
+}

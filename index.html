@@ -8,13 +8,15 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
   </head>
   <body id="home-page">
     <header class="site-header">
       <div class="container header-inner">
         <span class="brand">Destinie's Portfolio</span>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav-list" aria-label="Toggle navigation"><span aria-hidden="true">&#9776;</span></button>
         <nav class="main-nav" aria-label="Main navigation">
-          <ul class="nav-list">
+          <ul class="nav-list" id="main-nav-list">
             <li><a class="nav-link active" href="index.html">Home</a></li>
             <li><a class="nav-link" href="projects.html">Projects</a></li>
             <li><a class="nav-link" href="about.html">About</a></li>
@@ -53,7 +55,9 @@
           <h2>Featured work</h2>
         </div>
 
-        <div class="project-grid">
+        <div class="filter-bar" data-filter-bar role="group" aria-label="Filter projects"></div>
+        <p class="filter-status" data-filter-status aria-live="polite"></p>
+        <div class="project-grid" data-filter-grid>
           <article class="project-card">
             <span class="project-meta">Portfolio</span>
             <h3>Portfolio Website</h3>
