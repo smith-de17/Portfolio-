@@ -128,35 +128,33 @@
       });
   }
 
-  /* ---------- 4. Quote of the day (API fetch) ---------- */
+  /* ---------- 4. Quote of the day (inspirational education quotes) ---------- */
   var quoteEl = document.getElementById('daily-quote');
   if (quoteEl) {
-    fetch('https://dummyjson.com/quotes?limit=100')
-      .then(function (response) {
-        if (!response.ok) {
-          throw new Error('Quote request failed: ' + response.status);
-        }
-        return response.json();
-      })
-      .then(function (data) {
-        var quotes = data.quotes || [];
-        if (!quotes.length) {
-          throw new Error('No quotes returned');
-        }
-        var now = new Date();
-        var dayOfYear = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000);
-        var quote = quotes[dayOfYear % quotes.length];
-        quoteEl.textContent = '';
-        var text = document.createElement('p');
-        text.textContent = '“' + quote.quote + '”';
-        quoteEl.appendChild(text);
-        var author = document.createElement('cite');
-        author.textContent = '— ' + quote.author;
-        quoteEl.appendChild(author);
-      })
-      .catch(function () {
-        quoteEl.textContent = 'Could not load today’s quote. Try again later.';
-      });
+    var quotes = [
+      { text: 'Education is the most powerful weapon which you can use to change the world.', author: 'Nelson Mandela' },
+      { text: 'Live as if you were to die tomorrow. Learn as if you were to live forever.', author: 'Mahatma Gandhi' },
+      { text: 'The beautiful thing about learning is that no one can take it away from you.', author: 'B.B. King' },
+      { text: 'Education is not the filling of a pail, but the lighting of a fire.', author: 'W.B. Yeats' },
+      { text: 'An investment in knowledge pays the best interest.', author: 'Benjamin Franklin' },
+      { text: 'The more that you read, the more things you will know. The more that you learn, the more places you’ll go.', author: 'Dr. Seuss' },
+      { text: 'I have no special talent. I am only passionately curious.', author: 'Albert Einstein' },
+      { text: 'Anyone who has never made a mistake has never tried anything new.', author: 'Albert Einstein' },
+      { text: 'The roots of education are bitter, but the fruit is sweet.', author: 'Aristotle' },
+      { text: 'Education is the key to unlocking the world, a passport to freedom.', author: 'Oprah Winfrey' },
+      { text: 'The mind is not a vessel to be filled, but a fire to be kindled.', author: 'Plutarch' },
+      { text: 'Develop a passion for learning. If you do, you will never cease to grow.', author: 'Anthony J. D’Angelo' }
+    ];
+    var now = new Date();
+    var dayOfYear = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000);
+    var quote = quotes[dayOfYear % quotes.length];
+    quoteEl.textContent = '';
+    var text = document.createElement('p');
+    text.textContent = '“' + quote.text + '”';
+    quoteEl.appendChild(text);
+    var author = document.createElement('cite');
+    author.textContent = '— ' + quote.author;
+    quoteEl.appendChild(author);
   }
 
   /* ---------- 5. Contact form validation ---------- */
