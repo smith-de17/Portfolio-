@@ -20,6 +20,36 @@
     });
   }
 
+   /* ---------- Light and dark mode ---------- */
+var themeToggle = document.querySelector('.theme-toggle');
+
+if (themeToggle) {
+  var setTheme = function (dark) {
+    document.body.classList.toggle('dark-mode', dark);
+    themeToggle.setAttribute('aria-pressed', dark ? 'true' : 'false');
+  };
+
+  var savedTheme = null;
+  try {
+    savedTheme = localStorage.getItem('portfolio-theme');
+  } catch (error) {
+    savedTheme = null;
+  }
+
+  setTheme(savedTheme === 'dark');
+
+  themeToggle.addEventListener('click', function () {
+    var dark = !document.body.classList.contains('dark-mode');
+    setTheme(dark);
+
+    try {
+      localStorage.setItem('portfolio-theme', dark ? 'dark' : 'light');
+    } catch (error) {
+      /* The theme still changes if storage is unavailable. */
+    }
+  });
+}
+
   /* ---------- 2. Project filter ---------- */
   var filterBar = document.querySelector('[data-filter-bar]');
   var filterStatus = document.querySelector('[data-filter-status]');
